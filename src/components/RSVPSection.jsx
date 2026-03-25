@@ -29,6 +29,8 @@ const RSVPSection = () => {
       if (res.ok) {
         const data = await res.json();
         setAttendees(data.count);
+      } else {
+        console.warn(`API returned ${res.status}. Using local mock data.`);
       }
     } catch (e) {
       console.warn('Backend not available locally, using mock count.');
@@ -70,6 +72,8 @@ const RSVPSection = () => {
       if (res.ok) {
         // Refresh count if successful
         fetchAttendees();
+      } else {
+        throw new Error(`API returned ${res.status}`);
       }
     } catch (e) {
        console.warn('API call failed locally, saving to local storage only.');
